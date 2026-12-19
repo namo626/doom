@@ -77,6 +77,7 @@
 ;; You can also try 'gd' (or 'C-c c d') to jump to their definition and see how
 ;; they are implemented.
 
+(add-to-list 'exec-path (expand-file-name "/home/namo/miniforge3/bin"))
 ;; Org mode
 (after! org
   (setq org-log-done 'time)
@@ -155,6 +156,11 @@
 (setq lsp-ui-doc-show-with-cursor nil)
 (setq lsp-ui-sideline-enable nil)
 (setq lsp-diagnostics-provider :none)
+;; Workaround: lsp-ts-query.el uses (cl-remove-if #'nil ...) in a defcustom,
+;; which signals (void-function nil) and aborts loading ALL lsp clients.
+;; Remove once fixed upstream in lsp-mode.
+;; (after! lsp-mode
+;;   (setq lsp-client-packages (delq 'lsp-ts-query lsp-client-packages)))
 
 (remove-hook 'after-init-hook 'global-flycheck-mode)
 
